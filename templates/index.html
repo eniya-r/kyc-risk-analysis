@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Risk Screening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Buyer Risk Screening</h1>
+        <form method="POST">
+            <div class="form-group">
+                <label for="customer_id">Customer ID</label>
+                <input type="text" id="customer_id" name="customer_id" required>
+            </div>
+            <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" name="country" required>
+            </div>
+            <div class="form-group">
+                <label for="pep_flag">PEP Flag</label>
+                <select id="pep_flag" name="pep_flag" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="sanctions_flag">Sanctions Flag</label>
+                <select id="sanctions_flag" name="sanctions_flag" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="onboarding_date">Onboarding Date</label>
+                <input type="date" id="onboarding_date" name="onboarding_date" required>
+            </div>
+            <div class="form-group">
+                <label for="last_review_date">Last Review Date</label>
+                <input type="date" id="last_review_date" name="last_review_date" required>
+            </div>
+            <button type="submit">Predict Risk</button>
+        </form>
+    </div>
+</body>
+</html>

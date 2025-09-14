@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Risk Prediction Result</h1>
+
+        <!-- Customer Details Card -->
+        <div class="card">
+            <h2>Customer Details</h2>
+            <div class="card-body">
+                <p><strong>Customer ID:</strong> {{ customer_id }}</p>
+                <p><strong>Country:</strong> {{ country }}</p>
+                <p><strong>PEP Flag:</strong> {{ pep_flag }}</p>
+                <p><strong>Sanctions Flag:</strong> {{ sanctions_flag }}</p>
+                <p><strong>Onboarding Date:</strong> {{ onboarding_date }}</p>
+                <p><strong>Last Review Date:</strong> {{ last_review_date }}</p>
+            </div>
+        </div>
+
+        <!-- Risk & KYC Card -->
+        <div class="card risk-card">
+            <h2>Assessment</h2>
+            <div class="card-body">
+                <p>KYC Tier: <span class="badge kyc">{{ kyc_tier }}</span></p>
+                <p>Predicted Risk: <span class="badge {{ risk|lower }}">{{ risk }}</span></p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="back-button">Back to Form</a>
+    </div>
+</body>
+</html>
